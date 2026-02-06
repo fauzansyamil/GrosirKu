@@ -9,7 +9,7 @@
 
 Aplikasi Point of Sale (POS) modern untuk toko grosir dengan fitur lengkap manajemen transaksi, produk, stok, dan pelanggan.
 
-[Fitur](#-fitur) • [Screenshot](#-screenshot) • [Instalasi](#-instalasi) • [Teknologi](#-teknologi-yang-digunakan) • [Penggunaan](#-cara-penggunaan)
+[Fitur](#-fitur) • [Instalasi](#-instalasi) • [Teknologi](#-teknologi-yang-digunakan) • [Penggunaan](#-cara-penggunaan)
 
 </div>
 
@@ -68,16 +68,6 @@ Aplikasi Point of Sale (POS) modern untuk toko grosir dengan fitur lengkap manaj
 - ✅ Pengaturan metode pembayaran (Bank, QRIS, E-Wallet)
 - ✅ Dark mode support
 - ✅ Offline-first (bekerja tanpa internet)
-
----
-
-## 📸 Screenshot
-
-> *Screenshot aplikasi akan ditambahkan di sini*
-
-```
-[ Dashboard ]  [ Transaksi ]  [ Produk ]  [ Laporan ]
-```
 
 ---
 
