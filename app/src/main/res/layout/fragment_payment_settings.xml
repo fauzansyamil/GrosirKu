@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".PaymentSettingsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/margin_medium">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/margin_medium"
+            android:background="@color/white">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚙️"
+                android:textSize="48sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_small"
+                android:text="Pengaturan Pembayaran"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_large"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Bank Transfer Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:background="@color/white"
+            android:orientation="vertical"
+            android:padding="@dimen/margin_medium">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REKENING BANK"
+                android:textColor="@color/primary_green"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_small"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:background="@color/text_secondary" />
+
+            <!-- Account Holder Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nama Pemilik Rekening:"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etAccountHolder"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/edit_text_height"
+                android:layout_marginTop="@dimen/margin_small"
+                android:background="@drawable/edit_text_bg"
+                android:hint="e.g. Toko GrosirKu"
+                android:inputType="text"
+                android:paddingStart="@dimen/margin_medium"
+                android:paddingEnd="@dimen/margin_medium"
+                android:textSize="@dimen/text_normal"
+                android:textColor="#000000"
+                android:textColorHint="#757575"
+                android:autofillHints="none" />
+
+            <!-- BCA Account -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="Rekening BCA:"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etBCAAccount"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/edit_text_height"
+                android:layout_marginTop="@dimen/margin_small"
+                android:background="@drawable/edit_text_bg"
+                android:hint="e.g. 1234567890"
+                android:inputType="number"
+                android:paddingStart="@dimen/margin_medium"
+                android:paddingEnd="@dimen/margin_medium"
+                android:textSize="@dimen/text_normal"
+                android:textColor="#000000"
+                android:textColorHint="#757575"
+                android:autofillHints="none" />
+
+            <!-- Mandiri Account -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="Rekening Mandiri:"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etMandiriAccount"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/edit_text_height"
+                android:layout_marginTop="@dimen/margin_small"
+                android:background="@drawable/edit_text_bg"
+                android:hint="e.g. 0987654321"
+                android:inputType="number"
+                android:paddingStart="@dimen/margin_medium"
+                android:paddingEnd="@dimen/margin_medium"
+                android:textSize="@dimen/text_normal"
+                android:textColor="#000000"
+                android:textColorHint="#757575"
+                android:autofillHints="none" />
+
+        </LinearLayout>
+
+        <!-- E-Wallet Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:background="@color/white"
+            android:orientation="vertical"
+            android:padding="@dimen/margin_medium">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="E-WALLET"
+                android:textColor="@color/primary_green"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_small"
+                android:layout_marginBottom="@dimen/margin_medium"
+                android:background="@color/text_secondary" />
+
+            <!-- GoPay Number -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nomor GoPay:"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etGoPay"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/edit_text_height"
+                android:layout_marginTop="@dimen/margin_small"
+                android:background="@drawable/edit_text_bg"
+                android:hint="e.g. 0812-3456-7890"
+                android:inputType="phone"
+                android:paddingStart="@dimen/margin_medium"
+                android:paddingEnd="@dimen/margin_medium"
+                android:textSize="@dimen/text_normal"
+                android:textColor="#000000"
+                android:textColorHint="#757575"
+                android:autofillHints="none" />
+
+            <!-- OVO Number -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="Nomor OVO:"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etOVO"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/edit_text_height"
+                android:layout_marginTop="@dimen/margin_small"
+                android:background="@drawable/edit_text_bg"
+                android:hint="e.g. 0812-3456-7890"
+                android:inputType="phone"
+                android:paddingStart="@dimen/margin_medium"
+                android:paddingEnd="@dimen/margin_medium"
+                android:textSize="@dimen/text_normal"
+                android:textColor="#000000"
+                android:textColorHint="#757575"
+                android:autofillHints="none" />
+
+            <!-- DANA Number -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:text="Nomor DANA:"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etDANA"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/edit_text_height"
+                android:layout_marginTop="@dimen/margin_small"
+                android:background="@drawable/edit_text_bg"
+                android:hint="e.g. 0812-3456-7890"
+                android:inputType="phone"
+                android:paddingStart="@dimen/margin_medium"
+                android:paddingEnd="@dimen/margin_medium"
+                android:textSize="@dimen/text_normal"
+                android:textColor="#000000"
+                android:textColorHint="#757575"
+                android:autofillHints="none" />
+
+        </LinearLayout>
+
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/margin_large"
+            android:background="@drawable/btn_primary"
+            android:text="Simpan Pengaturan"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_medium"
+            android:textStyle="bold" />
+
+        <!-- Info Text -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_medium"
+            android:text="Informasi ini akan ditampilkan kepada kasir saat customer memilih metode pembayaran non-tunai."
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:gravity="center" />
+
+    </LinearLayout>
+
+</ScrollView>

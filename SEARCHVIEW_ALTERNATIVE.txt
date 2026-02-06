@@ -1,0 +1,53 @@
+ALTERNATIVE SOLUTION IF SEARCHVIEW STILL DOESN'T WORK:
+
+Replace SearchView in fragment_history.xml with this:
+
+<!-- Search Input -->
+<com.google.android.material.textfield.TextInputLayout
+    android:id="@+id/textInputSearch"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:startIconDrawable="@android:drawable/ic_menu_search"
+    app:endIconMode="clear_text"
+    app:boxBackgroundMode="outline"
+    app:boxCornerRadiusTopStart="8dp"
+    app:boxCornerRadiusTopEnd="8dp"
+    app:boxCornerRadiusBottomStart="8dp"
+    app:boxCornerRadiusBottomEnd="8dp"
+    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Cari nama barang..."
+        android:inputType="text"
+        android:maxLines="1"
+        android:imeOptions="actionSearch"
+        android:textColor="#000000"
+        android:textColorHint="#757575"
+        android:textSize="14sp" />
+</com.google.android.material.textfield.TextInputLayout>
+
+Then in HistoryFragment.kt, replace SearchView code with:
+
+// In class variables:
+private lateinit var etSearch: TextInputEditText
+
+// In initViews:
+etSearch = view.findViewById(R.id.etSearch)
+
+// In setupListeners, replace SearchView listener with:
+etSearch.addTextChangedListener(object : android.text.TextWatcher {
+    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+    override fun afterTextChanged(s: android.text.Editable?) {
+        searchQuery = s?.toString()?.trim() ?: ""
+        filterTransactions()
+    }
+})
+
+// Remove setupSearchView() method entirely
+
+This TextInputEditText approach is more reliable and gives better control.

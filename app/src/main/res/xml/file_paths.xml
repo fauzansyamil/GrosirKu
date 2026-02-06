@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Path untuk Documents directory (tempat export Excel/CSV disimpan) -->
+    <external-path
+        name="external_documents"
+        path="Documents/" />
+
+    <!-- Path untuk file di cache directory jika diperlukan -->
+    <cache-path
+        name="cache"
+        path="." />
+
+    <!-- Path untuk file di external files directory -->
+    <external-files-path
+        name="external_files"
+        path="." />
+</paths>

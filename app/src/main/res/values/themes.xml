@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.GrosirKu" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/primary_green</item>
+        <item name="colorPrimaryVariant">@color/primary_dark_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorAccent">@color/accent_orange</item>
+        <item name="colorSecondary">@color/accent_orange</item>
+        <item name="colorSecondaryVariant">@color/accent_orange</item>
+
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/primary_green</item>
+
+        <!-- Text colors - Let Material Design handle them naturally -->
+        <item name="android:textColorHint">#757575</item>
+
+        <!-- EditText colors -->
+        <item name="colorControlNormal">#757575</item>
+        <item name="colorControlActivated">@color/primary_green</item>
+        <item name="colorControlHighlight">@color/primary_green</item>
+
+        <!-- Background -->
+        <item name="android:windowBackground">@color/background_off_white</item>
+    </style>
+
+    <!-- SearchView Theme -->
+    <style name="SearchViewTheme" parent="Widget.AppCompat.SearchView">
+        <item name="android:textColorHint">#757575</item>
+        <item name="searchHintIcon">@null</item>
+    </style>
+</resources>

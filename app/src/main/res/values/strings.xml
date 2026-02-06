@@ -1,0 +1,47 @@
+<resources>
+    <string name="app_name">GrosirKu</string>
+
+    <!-- Splash Screen -->
+    <string name="splash_tagline">Kasir Digital Warung Anda</string>
+
+    <!-- Login -->
+    <string name="login_welcome">Selamat Datang</string>
+    <string name="login_subtitle">di Aplikasi GrosirKu</string>
+    <string name="hint_username">Nama Pengguna</string>
+    <string name="hint_password">Kata Sandi</string>
+    <string name="btn_login">LOGIN</string>
+    <string name="forgot_password">Lupa Kata Sandi?</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_title">Lupa Kata Sandi</string>
+    <string name="forgot_desc">Masukkan email Anda untuk mendapatkan link reset</string>
+    <string name="hint_email">Email</string>
+    <string name="btn_link">TAUTKAN</string>
+    <string name="need_help">Butuh bantuan lebih lanjut?</string>
+    <string name="visit_website">Kunjungi Website</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard Transaksi</string>
+    <string name="transaction_title">Input Transaksi Barang</string>
+    <string name="label_item_name">Nama Barang:</string>
+    <string name="hint_item_name">Masukkan nama barang</string>
+    <string name="label_quantity">Jumlah:</string>
+    <string name="hint_quantity">Masukkan jumlah</string>
+    <string name="label_category">Kategori Barang:</string>
+    <string name="radio_sembako">Sembako</string>
+    <string name="radio_minuman">Minuman</string>
+    <string name="radio_makanan">Makanan</string>
+    <string name="radio_lainnya">Lainnya</string>
+    <string name="checkbox_promo">Barang Promo</string>
+    <string name="toggle_cashier_mode">Mode Kasir</string>
+    <string name="switch_print">Cetak Struk</string>
+    <string name="label_date">Tanggal Transaksi:</string>
+    <string name="label_time">Waktu Transaksi:</string>
+    <string name="btn_process">PROSES TRANSAKSI</string>
+
+    <!-- Messages -->
+    <string name="msg_empty_field">Mohon isi semua field</string>
+    <string name="msg_invalid_email">Format email tidak valid</string>
+    <string name="msg_login_success">Login berhasil!</string>
+    <string name="dialog_title">Data Transaksi</string>
+</resources>

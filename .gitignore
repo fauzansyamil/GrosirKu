@@ -1,0 +1,23 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Temporary files
+tmpclaude-*
+*.tmp
+
+# APK files
+*.apk
+*.aab
+
+# Signing files (PENTING: jangan upload keystore!)
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ========================================== -->
+    <!-- Text Appearance Styles (Typography System) -->
+    <!-- ========================================== -->
+
+    <!-- Base Text Appearance -->
+    <style name="TextAppearance.GrosirKu" parent="TextAppearance.AppCompat">
+    </style>
+
+    <!-- Title Text (24sp, bold) - For screen titles -->
+    <style name="TextAppearance.GrosirKu.Title">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Header Text (18sp, bold) - For section headers -->
+    <style name="TextAppearance.GrosirKu.Header">
+        <item name="android:textSize">@dimen/text_header</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Primary Text (16sp, regular) - For main content -->
+    <style name="TextAppearance.GrosirKu.Primary">
+        <item name="android:textSize">@dimen/text_primary</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Secondary Text (14sp, regular) - For supporting text -->
+    <style name="TextAppearance.GrosirKu.Secondary">
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Caption Text (12sp, regular) - For captions and labels -->
+    <style name="TextAppearance.GrosirKu.Caption">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/text_tertiary</item>
+    </style>
+
+    <!-- ========================================== -->
+    <!-- Card Styles -->
+    <!-- ========================================== -->
+
+    <!-- Base Card Style (16dp corners, 4dp elevation) -->
+    <style name="Widget.GrosirKu.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="cardBackgroundColor">@color/card_white</item>
+        <item name="android:layout_marginStart">@dimen/screen_horizontal_margin</item>
+        <item name="android:layout_marginEnd">@dimen/screen_horizontal_margin</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+    </style>
+
+    <!-- Card Style for Item Layouts (with padding) -->
+    <style name="Widget.GrosirKu.Card.Item" parent="Widget.GrosirKu.Card">
+        <item name="contentPadding">@dimen/spacing_standard</item>
+    </style>
+
+    <!-- ========================================== -->
+    <!-- Button Styles -->
+    <!-- ========================================== -->
+
+    <!-- Primary Button (Filled, Green) -->
+    <style name="Widget.GrosirKu.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:textSize">@dimen/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/primary_green</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <!-- Outlined Button (Border, Green) -->
+    <style name="Widget.GrosirKu.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="strokeColor">@color/primary_green</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/primary_green</item>
+    </style>
+
+    <!-- Text Button (No background) -->
+    <style name="Widget.GrosirKu.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:textSize">@dimen/text_secondary</item>
+        <item name="android:textColor">@color/primary_green</item>
+    </style>
+
+    <!-- ========================================== -->
+    <!-- TextInputLayout Styles -->
+    <!-- ========================================== -->
+
+    <!-- Outlined TextInputLayout (12dp corners, green accent) -->
+    <style name="Widget.GrosirKu.TextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_corner_radius</item>
+        <item name="boxStrokeColor">@color/primary_green</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="hintTextColor">@color/primary_green</item>
+    </style>
+
+</resources>

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(cmd //c:*)",
+      "Bash(gradlew clean build:*)",
+      "Bash(gradlew.bat clean build:*)",
+      "Bash(.gradlew.bat:*)",
+      "Bash(wc:*)",
+      "Bash(./gradlew build:*)",
+      "Bash(gradlew.bat build:*)"
+    ]
+  }
+}
