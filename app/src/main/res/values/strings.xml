@@ -43,5 +43,6 @@
     <string name="msg_empty_field">Mohon isi semua field</string>
     <string name="msg_invalid_email">Format email tidak valid</string>
     <string name="msg_login_success">Login berhasil!</string>
+    <string name="msg_login_failed">Username atau password salah</string>
     <string name="dialog_title">Data Transaksi</string>
 </resources>

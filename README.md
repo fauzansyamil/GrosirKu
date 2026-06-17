@@ -248,12 +248,21 @@ GrosirKu/
 
 ---
 
-## 🔐 Keamanan
+## 🔐 Keamanan & Login
 
 - ✅ File keystore (.jks, .keystore) tidak di-upload ke Git
 - ✅ local.properties di-ignore
-- ✅ Tidak ada hardcoded credentials
-- ✅ Database di-encrypt di local storage
+- ✅ Login terhubung ke database: password disimpan sebagai hash SHA-256 dengan salt per-user (lihat `PasswordHasher`), bukan plaintext
+- ✅ Database tersimpan di local storage perangkat
+
+### Akun default
+Saat pertama dijalankan, aplikasi membuat akun admin default:
+
+| Username | Password |
+|----------|----------|
+| `admin`  | `admin123` |
+
+> Ganti password setelah login pertama untuk keamanan.
 
 ---
 
@@ -272,7 +281,7 @@ Kontribusi selalu welcome! Jika Anda ingin berkontribusi:
 ## 📝 TODO / Roadmap
 
 - [ ] Add screenshot aplikasi
-- [ ] Implementasi user authentication
+- [x] Implementasi user authentication (login berbasis database Room + password hashing)
 - [ ] Sync data ke cloud (Firebase/Backend)
 - [ ] Push notification untuk low stock
 - [ ] Laporan grafik interaktif

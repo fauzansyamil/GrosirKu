@@ -7,6 +7,11 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.grosirku.database.UserRepository
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class LoginActivity : AppCompatActivity() {
 
@@ -15,12 +20,17 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var btnLogin: Button
     private lateinit var tvForgotPassword: TextView
 
+    private lateinit var userRepository: UserRepository
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
+        userRepository = UserRepository(applicationContext)
+
         initViews()
         setupListeners()
+        seedDefaultUser()
     }
 
     private fun initViews() {
@@ -40,6 +50,15 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    /** Creates the default admin account on first run so the user can sign in. */
+    private fun seedDefaultUser() {
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                userRepository.ensureDefaultUser()
+            }
+        }
+    }
+
     private fun handleLogin() {
         val username = etUsername.text.toString().trim()
         val password = etPassword.text.toString().trim()
@@ -49,8 +68,30 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        Toast.makeText(this, getString(R.string.msg_login_success), Toast.LENGTH_SHORT).show()
-        navigateToDashboard()
+        btnLogin.isEnabled = false
+        lifecycleScope.launch {
+            val user = withContext(Dispatchers.IO) {
+                userRepository.authenticate(username, password)
+            }
+
+            btnLogin.isEnabled = true
+
+            if (user != null) {
+                Toast.makeText(
+                    this@LoginActivity,
+                    getString(R.string.msg_login_success),
+                    Toast.LENGTH_SHORT
+                ).show()
+                navigateToDashboard()
+            } else {
+                etPassword.text?.clear()
+                Toast.makeText(
+                    this@LoginActivity,
+                    getString(R.string.msg_login_failed),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
     }
 
     private fun navigateToForgotPassword() {

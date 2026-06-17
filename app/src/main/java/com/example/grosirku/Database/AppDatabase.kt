@@ -8,8 +8,8 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [Transaction::class, Product::class, Customer::class],
-    version = 7,
+    entities = [Transaction::class, Product::class, Customer::class, User::class],
+    version = 8,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -17,6 +17,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
     abstract fun productDao(): ProductDao
     abstract fun customerDao(): CustomerDao
+    abstract fun userDao(): UserDao
 
     companion object {
         @Volatile
@@ -141,6 +142,30 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Migration from version 7 to 8: Add users table for authentication.
+        // The table is only created here; the default admin account is seeded at
+        // runtime via UserRepository.ensureDefaultUser() so the password hash stays
+        // consistent with the app's PasswordHasher and works for fresh installs too.
+        private val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("""
+                    CREATE TABLE IF NOT EXISTS users (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        username TEXT NOT NULL,
+                        passwordHash TEXT NOT NULL,
+                        salt TEXT NOT NULL,
+                        fullName TEXT NOT NULL DEFAULT '',
+                        role TEXT NOT NULL DEFAULT 'Kasir',
+                        isActive INTEGER NOT NULL DEFAULT 1,
+                        createdAt INTEGER NOT NULL DEFAULT 0
+                    )
+                """.trimIndent())
+                database.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS index_users_username ON users (username)"
+                )
+            }
+        }
+
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -148,7 +173,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "grosirku_database"
                 )
-                    .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                    .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
                     .fallbackToDestructiveMigration() // DEVELOPMENT ONLY: Auto-reset DB if migration fails
                     // TODO: Remove fallbackToDestructiveMigration before production release
                     .build()
